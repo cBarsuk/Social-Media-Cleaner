@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Social Media Protector",
+  "version": "1.0",
+  "description": "Защита от негативного влияния соцсетей",
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "permissions": ["storage"],
+  
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://vk.com/*",
+    "https://*.vk.com/*",
+    "https://rutube.ru/*",
+    "https://*.rutube.ru/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["youtube.js"]
+    },
+    {
+      "matches": ["https://vk.com/*", "https://*.vk.com/*"],
+      "js": ["vk.js"]
+    },
+    {
+      "matches": ["https://rutube.ru/*", "https://*.rutube.ru/*"],    
+      "js": ["rutube.js"]
+    }
+  ]
+}
